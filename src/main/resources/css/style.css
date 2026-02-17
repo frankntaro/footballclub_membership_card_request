@@ -1,0 +1,112 @@
+/* Global settings */
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-background-color: #f4f7f6;
+}
+
+/* Header Labels */
+.label {
+    -fx-text-fill: #2c3e50;
+}
+
+/* Professional Buttons */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+    background-radius: 5;
+    -fx-padding: 8 15 8 15;
+    padding: 8 15 8 15;
+}
+
+.button:hover {
+    -fx-opacity: 0.8;
+    opacity: 0.8;
+}
+
+/* Specific Action Colors */
+.btn-primary {
+    -fx-background-color: #3498db;
+    background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.btn-success {
+    -fx-background-color: #27ae60;
+    background-color: #27ae60;
+    -fx-text-fill: white;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+/* TableView Styling */
+.table-view {
+    -fx-background-color: transparent;
+    background-color: transparent;
+    -fx-border-color: #dcdde1;
+    border-color: #dcdde1;
+    -fx-border-width: 1;
+    border-width: 1;
+    -fx-background-radius: 5;
+    background-radius: 5;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495e;
+    background-color: #34495e;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+    background-color: #f9f9f9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #d1e8ff;
+    background-color: #d1e8ff;
+}
+
+/* Unified Input Styles (TextField, PasswordField, ChoiceBox) */
+.text-field, .password-field, .choice-box {
+    -fx-background-color: #fafafa;
+    background-color: #fafafa;
+    -fx-border-color: #ecf0f1;
+    border-color: #ecf0f1;
+    -fx-border-width: 1.5;
+    border-width: 1.5;
+    -fx-border-radius: 8;
+    border-radius: 8;
+    -fx-background-radius: 8;
+    background-radius: 8;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #3498db;
+    border-color: #3498db;
+    -fx-background-color: white;
+    background-color: white;
+}
+
+/* Card Container */
+.vbox-container {
+    -fx-background-radius: 15;
+    background-radius: 15;
+    -fx-border-radius: 15;
+    border-radius: 15;
+}
+
+/* Hyperlink */
+.hyperlink {
+    -fx-underline: false;
+}
+.hyperlink:hover {
+    -fx-text-fill: #2980b9;
+}

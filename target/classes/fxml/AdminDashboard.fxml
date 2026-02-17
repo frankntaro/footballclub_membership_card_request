@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<VBox spacing="15" prefWidth="1000" prefHeight="650" 
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.club.controller.AdminDashboardController"
+      styleClass="root">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Football Club Admin Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel" text="Welcome, Admin" />
+        </VBox>
+        <Button text="Refresh Data" onAction="#loadUserData" />
+        <Button fx:id="logoutBtn" text="Logout" onAction="#handleLogout" styleClass="btn-danger" />
+    </HBox>
+
+    <Separator />
+
+    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colUserId" prefWidth="50" text="ID" />
+            <TableColumn fx:id="colUserName" prefWidth="150" text="Full Name" />
+            <TableColumn fx:id="colEmail" prefWidth="180" text="Email" />
+            <TableColumn fx:id="colMembershipStatus" prefWidth="120" text="Membership" />
+            <TableColumn fx:id="colAmountPaid" prefWidth="100" text="Amount Paid" />
+            <TableColumn fx:id="colPaymentStatus" prefWidth="120" text="Payment Status" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="20" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ecf0f1; -fx-border-width: 2; -fx-border-radius: 10;">
+        <VBox spacing="5" minWidth="200">
+            <Label text="Selected Member:" style="-fx-font-weight: bold; -fx-opacity: 0.7;"/>
+            <Label fx:id="selectedUserLabel" text="None" style="-fx-font-size: 16px;"/>
+        </VBox>
+        
+        <VBox spacing="5" minWidth="150">
+            <Label text="Amount Paid:" style="-fx-font-weight: bold; -fx-opacity: 0.7;"/>
+            <Label fx:id="selectedAmountLabel" text="0.00" style="-fx-font-size: 16px; -fx-text-fill: #27ae60;"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="verifyPaymentBtn" text="Verify Payment" onAction="#handleVerifyPayment" />
+            <Button fx:id="generateCardBtn" text="Generate Member Card" onAction="#handleGenerateCard" />
+        </HBox>
+    </HBox>
+</VBox>

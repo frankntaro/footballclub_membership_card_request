@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.club.controller.UserRegisterController">
+    <VBox spacing="20" alignment="CENTER" styleClass="vbox-container">
+        <padding>
+            <Insets top="30" right="50" bottom="30" left="50"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="New Member Registration" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Please fill in your details to join the club" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <Separator maxWidth="400"/>
+
+        <GridPane vgap="15" hgap="15" alignment="CENTER">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120"/>
+                <ColumnConstraints halignment="LEFT" minWidth="250" prefWidth="250"/>
+            </columnConstraints>
+
+            <Label text="Full Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="fullNameField" promptText="Enter your full name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <DatePicker fx:id="dobPicker" promptText="Select your birthday" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+
+            <Label text="Gender:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <ChoiceBox fx:id="genderChoice" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Male"/>
+                        <String fx:value="Female"/>
+                        <String fx:value="Other"/>
+                    </FXCollections>
+                </items>
+            </ChoiceBox>
+
+            <Label text="Phone Number:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="phoneField" promptText="e.g. +255 123 456 789" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Email Address:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="emailField" promptText="yourname@example.com" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Label text="Physical Address:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <TextField fx:id="addressField" promptText="Street, House No, City" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+            <Label text="Preferred Branch:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <ChoiceBox fx:id="branchChoice" GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="250"/>
+
+            <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <PasswordField fx:id="passwordField" promptText="Create a strong password" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        </GridPane>
+
+        <Separator maxWidth="400"/>
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Register Account" onAction="#handleRegister" styleClass="btn-register" prefWidth="150" prefHeight="40"/>
+            <Button text="Cancel" onAction="#handleCancel" styleClass="btn-cancel" prefWidth="100" prefHeight="40"/>
+        </HBox>
+
+        <Label fx:id="statusLabel" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+    </VBox>
+</ScrollPane>
